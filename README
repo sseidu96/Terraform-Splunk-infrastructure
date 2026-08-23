@@ -1,0 +1,36 @@
+# Terraform Splunk Infrastructure
+
+## Overview
+
+This project uses Terraform to automate the deployment of a Splunk Enterprise server on Amazon EC2.
+
+The infrastructure is designed using a reusable Terraform module and includes:
+
+- Amazon EC2
+- Splunk Enterprise
+- IAM Role
+- IAM Instance Profile
+- AWS Secrets Manager
+- Security Group
+- Amazon S3 remote Terraform state
+- EC2 User Data automation
+
+## Architecture
+
+```text
+                    AWS
+                     |
+              Terraform
+                     |
+          +----------+----------+
+          |                     |
+       S3 Backend          EC2 Instance
+   Terraform State              |
+                                |
+                         Splunk Enterprise
+                                |
+                            Port 8000
+                                |
+                         Secrets Manager
+                                |
+                       Splunk Admin Password
